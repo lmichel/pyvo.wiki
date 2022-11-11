@@ -25,3 +25,9 @@ Install Pyvo fork
 % cd pyvo
 % pip install -e .
 ```
+```
+http://dc.zah.uni-heidelberg.de/tap/sync
+
+SELECT TOP 10 twomass."data".mainid , twomass."data".edgens , twomass."data".jmag
+ FROM  twomass."data"
+```
