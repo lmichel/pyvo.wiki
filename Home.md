@@ -5,8 +5,8 @@
 Create a virtual env
 
 ```bash
-% conda  create --name astropy-testing python=3.8
-% conda activate astropy-testing
+% conda  create -n lmpyvo python=3.8
+% conda activate lmpyvo
 % mkdir mivot-testing
 % cd mivot-testing/
 ```
@@ -25,19 +25,8 @@ Install Pyvo fork
 % cd pyvo
 % pip install -e .
 ```
+There is for now no service able to deliver valid annotated VOTable
 ```
-http://dc.zah.uni-heidelberg.de/tap/sync
-
-SELECT TOP 10 twomass."data".mainid , twomass."data".hmag, twomass."data".jmag, twomass."data".kmag
- FROM  twomass."data"
-
-import pyvo
- svc = pyvo.dal.TAPService("http://dc.g-vo.org/tap")
- tab = svc.run_sync("select top 3 * from twomass.main").to_table()
-
- for phot_point in magic_module.get_instances(tab, "photdm:Flux"):
-	  print(phot_point.value, phot_point.unit)  # SIGH!  Unit!...
-	  print(phot_point.zeroPoint.referenceMagnitude)
-	  print(phot_point.zeorPoint.photCal.magnitudeSystem.type)
-
+data_path = os.path.dirname(os.path.realpath(__file__))
+votable = parse(os.path.join(cls.data_path, "pyvo/mivot/example/data/xtapdb.flux.xml"))
 ```
