@@ -31,7 +31,7 @@ The non-standard format is an experimental feature telling the server to annotat
 ```SQL
 https://xcatdb.unistra.fr/xtapdb
 format=application/mivot
-query=SELECT IAUNAME,
+query=SELECT TOP 10 IAUNAME,
        SC_EP_1_FLUX, SC_EP_1_FLUX_ERR,
        SC_EP_2_FLUX, SC_EP_2_FLUX_ERR,
        SC_EP_3_FLUX, SC_EP_3_FLUX_ERR,
