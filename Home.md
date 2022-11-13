@@ -25,7 +25,7 @@ Install Pyvo fork
 % cd pyvo
 % pip install -e .
 ```
-
+## Download annotated data
 Annotated data can be downloaded from an prototype TAP node serving XMM data.
 The non-standard format is an experimental feature telling the server to annotate the query response on the fly.
 ```SQL
@@ -49,6 +49,7 @@ All this material has been used and upadated as long as the `MIVOT` development.
 For this reason, the delivered VOTable has to be patched by hand in order the be readable by the client
 The corrected VOTable is given with the PyVO examples.
 
+# Run the client prototype
 ```python
 data_path = os.path.dirname(os.path.realpath(__file__))
 votable = parse(os.path.join(cls.data_path, "pyvo/mivot/example/data/xtapdb.flux.xml"))
