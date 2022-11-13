@@ -25,6 +25,16 @@ Install Pyvo fork
 % cd pyvo
 % pip install -e .
 ```
+```SQL
+SELECT IAUNAME,
+       SC_EP_1_FLUX, SC_EP_1_FLUX_ERR,
+       SC_EP_2_FLUX, SC_EP_2_FLUX_ERR,
+       SC_EP_3_FLUX, SC_EP_3_FLUX_ERR,
+       SC_EP_4_FLUX, SC_EP_4_FLUX_ERR,
+       SC_EP_5_FLUX, SC_EP_5_FLUX_ERR,
+       SC_EP_8_FLUX, SC_EP_8_FLUX_ERR,
+FROM mergedentry
+```
 There is for now no service able to deliver valid annotated VOTable
 ```
 data_path = os.path.dirname(os.path.realpath(__file__))
