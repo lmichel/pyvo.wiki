@@ -36,7 +36,28 @@ SELECT IAUNAME,
 FROM mergedentry
 ```
 There is for now no service able to deliver valid annotated VOTable
-```
+```python
 data_path = os.path.dirname(os.path.realpath(__file__))
 votable = parse(os.path.join(cls.data_path, "pyvo/mivot/example/data/xtapdb.flux.xml"))
+```
+Build the model viewer
+```python
+mviewer = ModelViewer(None, parsed_votable=votable)
+```
+
+Read photometric data through the model viewer
+```python
+        while self.mviewer.get_next_row()  is not None:     
+            for mango_type in self.mviewer.get_model_component_by_type("mango:MangoObject"):
+                mango_object = MangoObject(mango_type)                
+                print(f"== Source {mango_object.identifier}")
+                print("    Photometric data")
+                for mango_parameter in mango_object._parameters:
+                    if mango_parameter.isPhotometry():
+                        filter = mango_parameter.measure.coord.coordSys.frame.photCal.photometryFilter
+                        print(f"    {mango_parameter.measure.coord.cval} +/- {mango_parameter.measure.error.radius}"
+                              f"\tfilter {filter.name} {filter.bandwidth.start} "
+                              f"to {filter.bandwidth.stop} {filter.bandwidth.unitexpression} ")       
+                print("=============================")
+
 ```
