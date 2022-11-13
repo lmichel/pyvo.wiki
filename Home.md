@@ -25,8 +25,13 @@ Install Pyvo fork
 % cd pyvo
 % pip install -e .
 ```
+
+Annotated data can be downloaded from an prototype TAP node serving XMM data.
+The non-standard format is an experimental feature telling the server to annotate the query response on the fly.
 ```SQL
-SELECT IAUNAME,
+https://xcatdb.unistra.fr/xtapdb
+format=application/mivot
+query=SELECT IAUNAME,
        SC_EP_1_FLUX, SC_EP_1_FLUX_ERR,
        SC_EP_2_FLUX, SC_EP_2_FLUX_ERR,
        SC_EP_3_FLUX, SC_EP_3_FLUX_ERR,
@@ -35,7 +40,15 @@ SELECT IAUNAME,
        SC_EP_8_FLUX, SC_EP_8_FLUX_ERR,
 FROM mergedentry
 ```
-There is for now no service able to deliver valid annotated VOTable
+Data are mapped on the `Mango` draft model. `Mango` has a `Measure` extension for photometric data. This is a `GenericMeasure` with a pointer on a `PhoCal` (PhotDM) instance.
+
+All this material has been used and upadated as long as the `MIVOT` development. 
+- The mapping contains many tweaks
+- The models have not been upgraded since 2021.
+
+For this reason, the delivered VOTable has to be patched by hand in order the be readable by the client
+The corrected VOTable is given with the PyVO examples.
+
 ```python
 data_path = os.path.dirname(os.path.realpath(__file__))
 votable = parse(os.path.join(cls.data_path, "pyvo/mivot/example/data/xtapdb.flux.xml"))
