@@ -42,11 +42,11 @@ FROM mergedentry
 ```
 Data are mapped on the `Mango` draft model. `Mango` has a `Measure` extension for photometric data. This is a `GenericMeasure` with a pointer on a `PhoCal` (PhotDM) instance.
 
-All this material has been used and upadated as long as the `MIVOT` development. 
+All this material has been developed, used and modified alo,g with the `MIVOT` development. 
 - The mapping contains many tweaks
 - The models have not been upgraded since 2021.
 
-For this reason, the delivered VOTable has to be patched by hand in order the be readable by the client
+For this reason, the delivered VOTable has to be patched by hand in order the be readable by the client.
 The corrected VOTable is given with the PyVO examples.
 
 # Run the client prototype
