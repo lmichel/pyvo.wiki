@@ -92,6 +92,15 @@ Build the model viewer
 mviewer = ModelViewer(None, parsed_votable=votable)
 ```
 
+Get the GLOBALS filters data through the model viewer
+```python
+for xml_filter in mviewer._annotation_seeker.get_instance_by_dmtype("photdm:PhotometryFilter")["GLOBALS"]:
+    photometryFilter = PhotometryFilter(xml_filter)
+    print(f" {photometryFilter.name} {photometryFilter.bandwidth.start} "
+          f"to {photometryFilter.bandwidth.stop} {photometryFilter.bandwidth.unitexpression} ")       
+
+```
+
 Read photometric data through the model viewer
 ```python
 while self.mviewer.get_next_row()  is not None:     
