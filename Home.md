@@ -42,12 +42,45 @@ FROM mergedentry
 ```
 Data are mapped on the `Mango` draft model. `Mango` has a `Measure` extension for photometric data. This is a `GenericMeasure` with a pointer on a `PhoCal` (PhotDM) instance.
 
-All this material has been developed, used and modified alo,g with the `MIVOT` development. 
+All this material has been developed used and modified along with the `MIVOT` development. 
 - The mapping contains many tweaks
 - The models have not been upgraded since 2021.
 
-For this reason, the delivered VOTable has to be patched by hand in order the be readable by the client.
-The corrected VOTable is given with the PyVO examples.
+For this reason, the delivered VOTable has to be patched by hand in order to be readable by the client.
+To work this around, the PyVO examples contains
+- `xtapdb.flux.raw.xml` raw VOTable without annotations 
+- `xtapdb.flux.xml` A Xtapdb output with corrected annotations 
+- `xtapdb.flux.mivot.photdm.xml` annotation block with just phot calib. in GLOBALS
+- `xtapdb.flux.mango.photdm.xml` annotation block mapping data rows on MANGO
+
+
+# VOTable annotation with Astropy
+
+Build an MIVOT annotation block from a file. 
+We are not speaking here about the way to generated the annotations.
+```python
+from astropy.io.votable.tree import Resource, ModelMapping
+
+with open(annotation_block) as mivot_file:
+    mivot_block = mivot_file.read()
+    model_mapping = ModelMapping(mivot_block)
+```
+
+Build a resource containing the annotation block
+```python
+meta_resource = Resource()
+meta_resource.type = "meta"
+meta_resource.model_mapping = model_mapping
+```
+
+Insert that resource into the first VOTable resource
+```python
+raw_votable = parse("....xml")
+for resource in raw_votable.resources:
+    resource.resources.append(meta_resource)
+# save it or do whatever else
+```
+
 
 # Run the client prototype
 ```python
