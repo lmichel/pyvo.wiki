@@ -37,9 +37,11 @@ import numpy as np
 
 epoch_value = Time(row_view.epoch.value, format="decimalyear")
 
-c = SkyCoord(l=row_view.longitude.value * u.degree, b=row_view.latitude.value * u.degree,
+c = SkyCoord(l=row_view.longitude.value * u.degree, 
+             b=row_view.latitude.value * u.degree,
              distance=row_view.parallax.value * u.pc,
-             pm_l_cosb=row_view.pmLongitude.value * u.mas / u.yr, pm_b=row_view.pmLatitude.value * u.mas / u.yr,
+             pm_l_cosb=row_view.pmLongitude.value * u.mas / u.yr,
+             pm_b=row_view.pmLatitude.value * u.mas / u.yr,
              frame='galactic',
              obstime=epoch_value)
 ```
