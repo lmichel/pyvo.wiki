@@ -47,7 +47,7 @@ c = SkyCoord(l=row_view.longitude.value * u.degree,
 ```
 
 
-### Graph of movement over time
+### Graph of the source motion over time
 
 We can now build the plot using values we get from the `apply_space_motion()` function:
 
