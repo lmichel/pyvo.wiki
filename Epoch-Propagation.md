@@ -1,6 +1,6 @@
 # Epoch Propagation using MIVOT
 
-## Get a model view on the last read data row
+## Get the model view on the last read data row
 
 ```python
 import os
@@ -16,7 +16,7 @@ votable = os.path.join(data_path, "any-votable.xml")
 m_viewer = ModelViewer(votable)
 row_view = m_viewer.get_next_row_view()
 ```
-The `row_view` gives us the hierarchy of the data objects with their value.
+The `row_view` gives the hierarchy of the data objects with their value.
 
 In this way you can access to any value of any object in the model. e.g.:
 
@@ -24,7 +24,7 @@ In this way you can access to any value of any object in the model. e.g.:
 >>> print(row_view.Coordinate_coosys.PhysicalCoordSys_frame.spaceRefFrame.value)
 >>> ICRS
 ```
-## Graph using MIVOT
+## Plot graphs using MIVOT annotations
 
 Now that we have all the data for the row in `row_view`, we can use it to do a plot using matplotlib.
 
@@ -49,7 +49,7 @@ c = SkyCoord(l=row_view.longitude.value * u.degree,
 ```
 
 
-### Graph of the source motion over time
+### Plot of the source motion over time
 
 We can now build the plot using values we get from the `apply_space_motion()` function:
 
@@ -72,11 +72,11 @@ plt.show()
 
 ![plot](https://github.com/lmichel/pyvo/assets/57394764/5652c37f-767e-4fe4-beaa-7bf948642e77)
 
-We can see here that the longitude (ra) and the latitude (dec) have different growth rates.
+We can check here that the longitude (ra) and the latitude (dec) have different growth rates.
 
-### Graph of Stellar Motion : dec=f(ra)
+### Plot of object motion : dec=f(ra)
 
-We can try another plot showing the Declination as a Function of Right Ascension.
+We can do another plot showing the Declination as a Function of Right Ascension.
 
 ```python
 years = np.arange(2015, 2030, 1)
@@ -98,5 +98,5 @@ plt.show()
 
 ![plot2](https://github.com/lmichel/pyvo/assets/57394764/b4924efd-3e6d-4e70-a079-ce6fb394f0e4)
 
-This graph shows the evolution of stellar motion over the years as a linear function.
+This plot shows the evolution of stellar motion over the years as a linear function.
 
