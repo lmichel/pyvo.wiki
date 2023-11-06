@@ -1,8 +1,9 @@
-# Testing PyVO
-
 ```diff
 @@ this page is obsolete and will be removed soon @@
 ```
+
+# Testing PyVO
+
 ## Install forks
 
 Create a virtual env
