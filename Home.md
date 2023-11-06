@@ -1,5 +1,5 @@
 ```diff
-@@ this page is obsolete and will be removed soon @@
+@@ THIS PAGE IS OBSOLETE AND WILL BE REMOVED SOON @@
 ```
 
 # Testing PyVO
