@@ -11,7 +11,7 @@ activate_features('MIVOT')
 data_path = os.path.dirname(os.path.realpath(__file__))
 
 # real file available at 
-# https://github.com/lmichel/MANGO/blob/master/examples/PositionPropagation_meas_noerror.xml
+# https://github.com/lmichel/pyvo/blob/feature_mivot/pyvo/mivot/tests/data/simple-annotation-votable.xml
 votable = os.path.join(data_path, "any-votable.xml")
 m_viewer = ModelViewer(votable)
 row_view = m_viewer.get_next_row_view()
