@@ -1,6 +1,6 @@
 # Epoch Propagation using MIVOT
 
-## Get the row data with MIVOT
+## Get a model view on the last read data row
 
 ```python
 import os
@@ -9,7 +9,7 @@ from pyvo.mivot.viewer.model_viewer import ModelViewer
 
 activate_features('MIVOT')
 data_path = os.path.dirname(os.path.realpath(__file__))
-
+# reak file available at https://github.com/lmichel/MANGO/blob/master/examples/PositionPropagation_meas_noerror.xml
 votable = os.path.join(data_path, "any-votable.xml")
 m_viewer = ModelViewer(votable)
 row_view = m_viewer.get_next_row_view()
