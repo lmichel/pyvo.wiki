@@ -38,10 +38,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 c = SkyCoord(distance=(1.0 / row_view.parallax.value) * u.pc,
-             radial_velocity=row_view.radialVelocity.value * u.km / u.s,
-             ra=row_view.longitude.value * u.degree, dec=row_view.latitude.value * u.degree,
-             frame=row_view.Coordinate_coosys.PhysicalCoordSys_frame.spaceRefFrame.value.lower(),
-             obstime=Time(row_view.epoch.value, format="decimalyear"))
+                 radial_velocity=row_view.radialVelocity.value * u.km / u.s,
+                 ra=row_view.longitude.value * u.degree, dec=row_view.latitude.value * u.degree,
+                 pm_ra_cosdec=row_view.pmLongitude.value * u.mas / u.yr,
+                 pm_dec=row_view.pmLatitude.value * u.mas / u.yr,
+                 frame=row_view.Coordinate_coosys.PhysicalCoordSys_frame.spaceRefFrame.value.lower(),
+                 obstime=Time(row_view.epoch.value, format="decimalyear"))
 ```
 
 
@@ -65,8 +67,7 @@ plt.legend()
 plt.grid(True)
 plt.show()
 ```
-
-![plot](https://github.com/lmichel/pyvo/assets/57394764/5652c37f-767e-4fe4-beaa-7bf948642e77)
+![plot_final1](https://github.com/lmichel/pyvo/assets/57394764/e3f42729-a5c1-4b79-a9a5-33bb159e79ea)
 
 We can check here that the longitude (ra) and the latitude (dec) have different growth rates.
 
@@ -90,8 +91,7 @@ for i, year in enumerate(years):
     plt.annotate(str(year), (ra[i], dec[i]), textcoords="offset points", xytext=(5, 5), ha='center')
 plt.show()
 ```
-
-![plot2](https://github.com/lmichel/pyvo/assets/57394764/b4924efd-3e6d-4e70-a079-ce6fb394f0e4)
+![plot_final2](https://github.com/lmichel/pyvo/assets/57394764/0447d6f8-9a6c-4a7f-bf59-f45ff9a993f8)
 
 This plot shows the evolution of stellar motion over the years as a linear function.
 
