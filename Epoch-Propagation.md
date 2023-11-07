@@ -37,15 +37,11 @@ from astropy.coordinates import SkyCoord
 import matplotlib.pyplot as plt
 import numpy as np
 
-epoch_value = Time(row_view.epoch.value, format="decimalyear")
-
-c = SkyCoord(l=row_view.longitude.value * u.degree, 
-             b=row_view.latitude.value * u.degree,
-             distance=row_view.parallax.value * u.pc,
-             pm_l_cosb=row_view.pmLongitude.value * u.mas / u.yr,
-             pm_b=row_view.pmLatitude.value * u.mas / u.yr,
-             frame='galactic',
-             obstime=epoch_value)
+c = SkyCoord(distance=(1.0 / row_view.parallax.value) * u.pc,
+             radial_velocity=row_view.radialVelocity.value * u.km / u.s,
+             ra=row_view.longitude.value * u.degree, dec=row_view.latitude.value * u.degree,
+             frame=row_view.Coordinate_coosys.PhysicalCoordSys_frame.spaceRefFrame.value.lower(),
+             obstime=Time(row_view.epoch.value, format="decimalyear"))
 ```
 
 
@@ -56,15 +52,15 @@ We can now build the plot using values we get from the `apply_space_motion()` fu
 ```python
 years = np.arange(2015, 2200, 10)
 positions = [c.apply_space_motion(dt=year * u.year) for year in years]
-lon = [pos.l.deg for pos in positions]
-lat = [pos.b.deg for pos in positions]
+ra = [pos.icrs.ra.deg for pos in positions]
+dec = [pos.icrs.dec.deg for pos in positions]
 
-plt.figure(figsize=(13, 9))
-plt.plot(years, lon, label='Longitude (deg)')
-plt.plot(years, lat, label='Latitude (deg)')
-plt.title('Movement of the star over time')
-plt.xlabel('Years')
-plt.ylabel('Coordinates')
+plt.figure(figsize=(10, 6))
+plt.plot(years, ra, label="RA (Right Ascension)")
+plt.plot(years, dec, label="DEC (Declination)")
+plt.xlabel("Years")
+plt.ylabel("Coordinates (degrees)")
+plt.title("Star's Movement Over Time")
 plt.legend()
 plt.grid(True)
 plt.show()
@@ -80,17 +76,16 @@ We can do another plot showing the Declination as a Function of Right Ascension.
 
 ```python
 years = np.arange(2015, 2030, 1)
-positions = [c.apply_space_motion(dt=(year - 2015) * u.year) for year in years]
+positions = [c.apply_space_motion(dt=year * u.year) for year in years]
 ra = [pos.icrs.ra.deg for pos in positions]
 dec = [pos.icrs.dec.deg for pos in positions]
 
-plt.figure(figsize=(15, 9))
+plt.figure(figsize=(14, 9))
 plt.plot(ra, dec)
-plt.title('Epoch Propagation with MIVOT/Mango')
-plt.xlabel('Right Ascension (RA) in degrees')
-plt.ylabel('Declination (DEC) in degrees')
+plt.xlabel("Right Ascension (RA) in degrees")
+plt.ylabel("Declination (DEC) in degrees")
+plt.title("Epoch Propagation with MIVOT/Mango")
 plt.grid(True)
-
 for i, year in enumerate(years):
     plt.annotate(str(year), (ra[i], dec[i]), textcoords="offset points", xytext=(5, 5), ha='center')
 plt.show()
